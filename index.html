@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣鐵路車站地圖</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- 自定義樣式 -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="header">
+        <h1>🚂 台灣鐵路車站地圖</h1>
+        <p>探索台灣鐵路網路的完整車站資訊</p>
+        <div class="stats">
+            <div class="stat-item">
+                <span id="total-stations">載入中...</span> 個車站
+            </div>
+            <div class="stat-item">
+                <span id="visible-stations">載入中...</span> 個顯示中
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="map-container">
+            <div id="map"></div>
+            <div class="legend">
+                <h4>班次數量</h4>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #8B0000;"></div>
+                    <span>無班次</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #DC143C;"></div>
+                    <span>1-10班次</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #FF4500;"></div>
+                    <span>11-30班次</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #FF8C00;"></div>
+                    <span>31-60班次</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #FFD700;"></div>
+                    <span>61-100班次</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #32CD32;"></div>
+                    <span>101-150班次</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #00FF00;"></div>
+                    <span>151班次以上</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sidebar">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="搜尋車站名稱...">
+            </div>
+            
+            <div class="filter-section">
+                <h3>車站等級篩選</h3>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-class="all">全部</button>
+                    <button class="filter-btn" data-class="0">特等站</button>
+                    <button class="filter-btn" data-class="1">一等站</button>
+                    <button class="filter-btn" data-class="2">二等站</button>
+                    <button class="filter-btn" data-class="3">三等站</button>
+                    <button class="filter-btn" data-class="4">簡易站</button>
+                    <button class="filter-btn" data-class="5">招呼站</button>
+                </div>
+            </div>
+            
+            <div class="station-list" id="station-list">
+                <!-- 車站列表將在這裡動態生成 -->
+            </div>
+        </div>
+    </div>
+    
+        <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- 自定義 JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html> 
